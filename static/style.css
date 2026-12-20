@@ -154,16 +154,93 @@ p {
 
 .site-footer {
     width: 100%;
-    padding: 1.5rem 1.25rem;
-    border-top: 1px solid var(--color-border);
-    background: var(--color-surface);
-    text-align: center;
+    padding: 2.75rem max(1.25rem, calc((100% - 1000px) / 2)) 1.25rem;
+    background: #10233f;
+    color: #d7e3f3;
 }
 
-.site-footer p {
-    max-width: 100%;
+.footer-inner {
+    width: 100%;
+    max-width: 1000px;
     margin: 0 auto;
-    font-size: 0.9rem;
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.8fr) minmax(0, 1.1fr);
+    gap: 2rem;
+    padding-bottom: 2rem;
+}
+
+.footer-brand {
+    display: inline-block;
+    margin-bottom: 0.75rem;
+    color: #ffffff;
+    font-size: 1.45rem;
+    font-weight: 800;
+    letter-spacing: -0.035em;
+    text-decoration: none;
+}
+
+.footer-about p,
+.footer-contribute p,
+.footer-bottom p {
+    margin-bottom: 0;
+    color: #c0cee0;
+}
+
+.footer-links {
+    display: grid;
+    justify-items: start;
+    gap: 0.45rem;
+}
+
+.footer-links h2,
+.footer-contribute h2 {
+    margin-bottom: 0.35rem;
+    color: #ffffff;
+    font-size: 1rem;
+}
+
+.footer-links a,
+.footer-bottom a {
+    color: #d7e3f3;
+    text-decoration: none;
+}
+
+.footer-links a:hover,
+.footer-bottom a:hover {
+    color: #ffffff;
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+}
+
+.footer-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: 1rem;
+    padding: 0.55rem 0.85rem;
+    border-radius: 0.55rem;
+    background: #dceaff;
+    color: #10233f;
+    font-weight: 750;
+    text-decoration: none;
+}
+
+.footer-cta:hover {
+    background: #ffffff;
+    color: #10233f;
+}
+
+.footer-bottom {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.65rem 1rem;
+    padding-top: 1rem;
+    border-top: 1px solid rgb(215 227 243 / 22%);
+    font-size: 0.88rem;
 }
 
 /* Ana sayfanın tanıtım alanı ve toplam kavram göstergesi. */
@@ -317,27 +394,58 @@ p {
 }
 
 .category-card h2 {
+    font-size: 1.05rem;
+    line-height: 1.5;
     color: var(--color-primary-dark);
+}
+
+.category-card .category-detail {
+    margin-bottom: 1rem;
+}
+
+.category-card .category-count {
+    margin-bottom: 0;
+    color: var(--color-primary-dark);
+    font-size: 0.9rem;
+    font-weight: 700;
 }
 
 .resource-list {
     display: grid;
     gap: 1rem;
     margin: 0;
-    padding-left: 1.7rem;
+    padding: 0;
+    list-style: none;
+    counter-reset: resource;
 }
 
 .resource-list li {
-    padding-left: 0.25rem;
+    position: relative;
+    padding: 1.25rem 1.25rem 1.25rem 4.25rem;
+    counter-increment: resource;
 }
 
-.resource-list li::marker {
+.resource-list li::before {
+    position: absolute;
+    top: 1.15rem;
+    left: 1.2rem;
+    display: grid;
+    width: 2.2rem;
+    height: 2.2rem;
+    place-items: center;
+    border-radius: 50%;
+    background: var(--color-surface-soft);
+    content: counter(resource) ".";
     color: var(--color-primary);
+    font-size: 1.05rem;
     font-weight: 800;
+    font-variant-numeric: tabular-nums;
 }
 
-.resource-list h2 a {
+.resource-list a {
+    font-weight: 650;
     overflow-wrap: anywhere;
+    text-decoration: none;
 }
 
 .notice {
@@ -518,6 +626,15 @@ textarea {
     .search-row .button {
         flex: 1 1 auto;
     }
+
+    .footer-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 1.5rem;
+    }
+
+    .footer-bottom {
+        flex-direction: column;
+    }
 }
 
 /* 390 px ve altındaki cihazlarda kart, buton ve metin taşmasını engelle. */
@@ -544,12 +661,12 @@ textarea {
         padding: 1rem;
     }
 
-    .resource-list {
-        padding-left: 1.35rem;
-    }
-
     .form-section form > .button {
         width: 100%;
+    }
+
+    .site-footer {
+        padding: 2rem 1rem 1rem;
     }
 }
 

@@ -12,9 +12,9 @@
     <div class="card-grid category-grid">
         {% for kategori in kategori_dagilimi %}
         <article class="content-card category-card">
-            <h2>Kayıtlardaki bilgi</h2>
-            <p>{{ kategori.kategori or "Belirtilmemiş bilgi" }}</p>
-            <p>{{ kategori.adet }} kavram bu bilgi değeriyle kayıtlı.</p>
+            <h2 class="category-concepts">{{ kategori.kavramlar or "Kavram belirtilmemiş" }}</h2>
+            <p class="category-detail">{{ kategori.kategori or "Bu kavram için kategori veya açıklama belirtilmemiş." }}</p>
+            <p class="category-count">{{ kategori.adet }} kavram</p>
         </article>
         {% endfor %}
     </div>

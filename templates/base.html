@@ -26,7 +26,32 @@
     </main>
 
     <footer class="site-footer">
-        <p>AlgoSözlük — Bilgisayar bilimi kavramları için anlaşılır bir başvuru kaynağı.</p>
+        <div class="footer-inner">
+            <div class="footer-grid">
+                <section class="footer-about" aria-labelledby="footer-brand">
+                    <a class="footer-brand" id="footer-brand" href="{{ url_for('ana_sayfa') }}">AlgoSözlük</a>
+                    <p>Algoritma ve bilgisayar bilimi kavramlarını Türkçe, anlaşılır açıklamalarla keşfedin.</p>
+                </section>
+
+                <nav class="footer-links" aria-label="Alt gezinme">
+                    <h2>Keşfet</h2>
+                    <a href="{{ url_for('icerikler_sayfasi') }}">Tüm içerikler</a>
+                    <a href="{{ url_for('kategoriler_sayfasi') }}">Kategoriler</a>
+                    <a href="{{ url_for('kaynaklar_sayfasi') }}">Öğrenme kaynakları</a>
+                    <a href="{{ url_for('hakkinda_sayfasi') }}">Proje hakkında</a>
+                </nav>
+
+                <section class="footer-contribute">
+                    <h2>Sözlüğe katkıda bulunun</h2>
+                    <p>Öğrendiğiniz bir kavramı paylaşın, kaynak hep birlikte büyüsün.</p>
+                    <a class="footer-cta" href="{{ url_for('ekle_sayfasi') }}">Yeni kavram ekle <span aria-hidden="true">→</span></a>
+                </section>
+            </div>
+            <div class="footer-bottom">
+                <p>Programlamayı birlikte öğrenelim.</p>
+                <a href="{{ url_for('ana_sayfa') }}">AlgoSözlük ana sayfa</a>
+            </div>
+        </div>
     </footer>
 </body>
 </html>

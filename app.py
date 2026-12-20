@@ -85,7 +85,10 @@ def kategoriler_sayfasi():
     with closing(veritabani_baglantisi_ac()) as baglanti:
         satirlar = baglanti.execute(
             """
-            SELECT bilgi AS kategori, COUNT(*) AS adet
+            SELECT
+                bilgi AS kategori,
+                GROUP_CONCAT(baslik, ', ') AS kavramlar,
+                COUNT(*) AS adet
             FROM icerik
             GROUP BY bilgi
             ORDER BY adet DESC, kategori
