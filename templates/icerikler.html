@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+
+{% block title %}İçerikler | AlgoSözlük{% endblock %}
+
+{% block content %}
+<section class="page-section">
+    <p class="eyebrow">Sözlük</p>
+    <h1>İçerikler</h1>
+    <p>Kavramları inceleyin veya başlıklarına ve açıklamalarına göre arayın.</p>
+
+    <div class="search-controls">
+        <label for="icerik-arama">Kavramlarda ara</label>
+        <div class="search-row">
+            <input id="icerik-arama" name="arama" type="search" placeholder="Örneğin: ikili arama" autocomplete="off">
+            <button class="button button-secondary" id="arama-temizle" type="button">Temizle</button>
+        </div>
+    </div>
+
+    <p id="sonuc-sayaci" class="result-count" role="status" aria-live="polite">İçerikler yükleniyor…</p>
+    <p id="bos-sonuc" class="empty-state" role="status" hidden>Aramanızla eşleşen bir kavram bulunamadı.</p>
+    <div id="icerik-kartlari" class="card-grid" aria-live="polite" aria-busy="true">
+        <p class="loading-message">Kavramlar yükleniyor…</p>
+    </div>
+</section>
+{% endblock %}

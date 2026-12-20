@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="tr">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Programlama ve algoritma kavramlarını Türkçe, anlaşılır açıklamalarla öğrenin.">
+    <title>{% block title %}AlgoSözlük{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <script src="{{ url_for('static', filename='script.js') }}" defer></script>
+</head>
+<body>
+    <header class="site-header">
+        <a class="site-brand" href="{{ url_for('ana_sayfa') }}">AlgoSözlük</a>
+        <nav class="site-nav" aria-label="Ana gezinme">
+            <a href="{{ url_for('ana_sayfa') }}"{% if request.endpoint == 'ana_sayfa' %} aria-current="page"{% endif %}>Ana Sayfa</a>
+            <a href="{{ url_for('icerikler_sayfasi') }}"{% if request.endpoint == 'icerikler_sayfasi' %} aria-current="page"{% endif %}>İçerikler</a>
+            <a href="{{ url_for('kategoriler_sayfasi') }}"{% if request.endpoint == 'kategoriler_sayfasi' %} aria-current="page"{% endif %}>Kategoriler</a>
+            <a href="{{ url_for('ekle_sayfasi') }}"{% if request.endpoint == 'ekle_sayfasi' %} aria-current="page"{% endif %}>Ekle</a>
+            <a href="{{ url_for('kaynaklar_sayfasi') }}"{% if request.endpoint == 'kaynaklar_sayfasi' %} aria-current="page"{% endif %}>Kaynaklar</a>
+            <a href="{{ url_for('hakkinda_sayfasi') }}"{% if request.endpoint == 'hakkinda_sayfasi' %} aria-current="page"{% endif %}>Hakkında</a>
+        </nav>
+    </header>
+
+    <main id="ana-icerik" class="site-main">
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="site-footer">
+        <p>AlgoSözlük — Bilgisayar bilimi kavramları için anlaşılır bir başvuru kaynağı.</p>
+    </footer>
+</body>
+</html>

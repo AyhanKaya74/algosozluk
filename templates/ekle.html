@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+
+{% block title %}Kavram Ekle | AlgoSözlük{% endblock %}
+
+{% block content %}
+<section class="page-section form-section">
+    <p class="eyebrow">Sözlüğe katkıda bulunun</p>
+    <h1>Yeni kavram ekle</h1>
+    <p>Bir kavramı kısa ve anlaşılır biçimde açıklayarak AlgoSözlük’e katkı sağlayın.</p>
+
+    <form id="icerik-formu" action="{{ url_for('api_icerik_ekle') }}" method="post">
+        <div class="form-field">
+            <label for="kavram-basligi">Kavram Başlığı</label>
+            <input id="kavram-basligi" name="baslik" type="text" required maxlength="200">
+        </div>
+        <div class="form-field">
+            <label for="kavram-aciklamasi">Açıklama</label>
+            <textarea id="kavram-aciklamasi" name="aciklama" rows="5" required></textarea>
+        </div>
+        <div class="form-field">
+            <label for="kavram-bilgisi">Kategori / Karmaşıklık Bilgisi</label>
+            <input id="kavram-bilgisi" name="bilgi" type="text" placeholder="Örneğin: Veri yapıları veya O(log n)">
+        </div>
+        <div id="form-mesaji" class="form-message" role="status" aria-live="polite" hidden></div>
+        <button class="button button-primary" type="submit">Kaydet</button>
+    </form>
+</section>
+{% endblock %}

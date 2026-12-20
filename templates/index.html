@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+
+{% block title %}AlgoSözlük | Programlama Kavramları{% endblock %}
+
+{% block content %}
+<section class="hero">
+    <p class="eyebrow">Programlama ve algoritma sözlüğü</p>
+    <h1>AlgoSözlük</h1>
+    <p class="hero-audience">Programlamaya yeni başlayan öğrenciler ve teknik kavramları hızlıca tekrar etmek isteyen geliştiriciler.</p>
+    <p>Bilgisayar bilimi ve algoritma kavramlarını kısa, açık Türkçe açıklamalarla keşfedin. Aradığınız kavrama göz atın ya da öğrendiklerinizi kendi katkınızla sözlüğe ekleyin.</p>
+    <div class="summary-card">
+        <strong class="summary-number">{{ toplam_icerik }}</strong>
+        <span>sözlük kavramı</span>
+    </div>
+    <a class="button button-primary" href="{{ url_for('icerikler_sayfasi') }}">İçerikleri keşfet</a>
+</section>
+{% endblock %}

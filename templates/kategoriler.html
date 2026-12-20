@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+
+{% block title %}Kategoriler | AlgoSözlük{% endblock %}
+
+{% block content %}
+<section class="page-section">
+    <p class="eyebrow">Konu başlıkları</p>
+    <h1>Kategoriler</h1>
+    <p>Kavramlar; algoritmalar, veri yapıları, grafikler ve karmaşıklık analizi gibi bilgisayar bilimi alanlarında ele alınabilir. Aşağıdaki özet, sözlük kayıtlarında bulunan kategori / bilgi değerlerine göre hazırlanır.</p>
+
+    {% if kategori_dagilimi %}
+    <div class="card-grid category-grid">
+        {% for kategori in kategori_dagilimi %}
+        <article class="content-card category-card">
+            <h2>Kayıtlardaki bilgi</h2>
+            <p>{{ kategori.kategori or "Belirtilmemiş bilgi" }}</p>
+            <p>{{ kategori.adet }} kavram bu bilgi değeriyle kayıtlı.</p>
+        </article>
+        {% endfor %}
+    </div>
+    {% else %}
+    <p class="empty-state">Henüz kategori bilgisi bulunan bir kavram yok.</p>
+    {% endif %}
+
+    <aside class="notice">
+        <h2>Başlıca çalışma alanları</h2>
+        <ul>
+            <li><strong>Algoritmalar:</strong> Problemleri çözmek için izlenen yöntemler ve adımlar.</li>
+            <li><strong>Veri yapıları:</strong> Verileri düzenleme, saklama ve işleme biçimleri.</li>
+            <li><strong>Grafikler ve ağaçlar:</strong> Nesneler arasındaki ilişkileri modelleyen yapılar ve dolaşma yöntemleri.</li>
+            <li><strong>Karmaşıklık analizi:</strong> Algoritmaların zaman ve bellek gereksinimlerinin incelenmesi.</li>
+        </ul>
+    </aside>
+</section>
+{% endblock %}
