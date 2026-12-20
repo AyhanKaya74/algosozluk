@@ -8,7 +8,7 @@
     <h1>Yeni kavram ekle</h1>
     <p>Bir kavramı kısa ve anlaşılır biçimde açıklayarak AlgoSözlük’e katkı sağlayın.</p>
 
-    <form id="icerik-formu" action="{{ url_for('api_icerik_ekle') }}" method="post">
+    <form id="icerik-formu" action="{{ url_for('api_icerik_ekle') }}" method="post" novalidate>
         <div class="form-field">
             <label for="kavram-basligi">Kavram Başlığı</label>
             <input id="kavram-basligi" name="baslik" type="text" required maxlength="200">
